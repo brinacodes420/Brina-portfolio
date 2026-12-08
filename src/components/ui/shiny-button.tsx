@@ -1,6 +1,5 @@
 "use client";
 
-import type React from "react";
 import { useId, useSyncExternalStore } from "react";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
