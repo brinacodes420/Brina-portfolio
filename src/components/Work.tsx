@@ -46,21 +46,7 @@ export function Work({ projects }: WorkProps) {
           caption="A selection of digital experiences, thoughtful interfaces, and creative work."
         />
 
-        <div className="work__visit-links">
-          {projects.map((project) =>
-            project.url ? (
-              <a
-                key={project.id}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="work__visit-link"
-              >
-                Visit {project.name} <span aria-hidden="true">↗</span>
-              </a>
-            ) : null,
-          )}
-        </div>
+
       </div>
     </section>
   )

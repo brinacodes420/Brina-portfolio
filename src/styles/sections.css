@@ -546,14 +546,14 @@
   }
 
   .contact__title {
-    max-width: 11ch;
+    max-width: 12ch;
     font-size: clamp(2.8rem, 12vw, 4rem);
   }
 
   .contact__text {
     max-width: 28rem;
     margin-top: 1.4rem;
-    font-size: 1rem;
+    font-size: 1.5rem;
     line-height: 1.7;
   }
 
@@ -563,6 +563,29 @@
     gap: 0.8rem;
     margin-top: 2rem;
   }
+}
+.contact--field {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+}
+
+.contact__field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.contact__field-frame {
+  width: 100%;
+  height: 100%;
+}
+
+.contact__inner {
+  position: relative;
+  z-index: 1;
 }
 
 

@@ -7,6 +7,7 @@ import { Work } from "./components/Work";
 import { Contact } from "./components/Contact";
 import { LimelightNav } from "./components/ui/limelight-nav";
 import { siteConfig } from "./config/site";
+import Loader from "./components/loader";
 
 export type View = "home" | "work" | "contact";
 
@@ -30,32 +31,31 @@ const navigationItems = [
 
 export default function App() {
   const [view, setView] = useState<View>("home");
+  const [showLoader, setShowLoader] = useState(true);
 
   const activeIndex = navigationItems.findIndex(
     (item) => item.id === view
   );
 
-  return (
-    <>
-      <main>
-        {view === "home" && <Hero />}
+return (
+  <>
+    {showLoader && (
+      <Loader onComplete={() => setShowLoader(false)} />
+    )}
 
-        {view === "work" && (
-          <Work projects={siteConfig.projects} />
-        )}
+    <main>
+      {view === "home" && <Hero />}
+      {view === "work" && <Work projects={siteConfig.projects} />}
+      {view === "contact" && <Contact contact={siteConfig.contact} />}
+    </main>
 
-        {view === "contact" && (
-          <Contact contact={siteConfig.contact} />
-        )}
-      </main>
-
-      <LimelightNav
-        items={navigationItems.map((item) => ({
-          ...item,
-          onClick: () => setView(item.id as View),
-        }))}
-        activeIndex={activeIndex}
-      />
-    </>
-  );
+    <LimelightNav
+      items={navigationItems.map((item) => ({
+        ...item,
+        onClick: () => setView(item.id as View),
+      }))}
+      activeIndex={activeIndex}
+    />
+  </>
+);
 }

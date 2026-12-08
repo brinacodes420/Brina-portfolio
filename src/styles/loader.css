@@ -1,0 +1,63 @@
+
+.brina-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #000000;
+  animation: brina-loader-exit 10s ease forwards;
+}
+
+.fluid-type {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.fluid-type__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brina-loader__type {
+  font-family: "Arial", sans-serif;
+  font-size: clamp(48px, 17vw, 220px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+@keyframes brina-loader-exit {
+  0%, 90% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brina-loader {
+    animation-duration: 10s;
+  }
+}
+.brina-loader__type {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.brina-loader__type canvas {
+  pointer-events: none;
+}
