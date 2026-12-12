@@ -45,8 +45,6 @@ export function Work({ projects }: WorkProps) {
           heading="Selected work"
           caption="A selection of digital experiences, thoughtful interfaces, and creative work."
         />
-
-
       </div>
     </section>
   )
